@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4BB2FF"><title>관리자 페이지 | SMBS</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.admin-wrap{max-width:1040px;margin:0 auto;padding:64px 24px 90px}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:34px}.admin-head h1{margin:8px 0;font-size:clamp(2rem,5vw,3rem)}.admin-card{background:#fff;border:1px solid #e7edf3;border-radius:18px;padding:26px;margin:18px 0;box-shadow:0 8px 30px #17324d08}.admin-login{max-width:520px;margin:90px auto;text-align:center}.admin-login p{color:#687789;line-height:1.7}.admin-btn{border:0;border-radius:10px;background:#4BB2FF;color:#fff;padding:12px 18px;font-weight:700;cursor:pointer}.admin-btn.secondary{background:#edf6fd;color:#176ba7}.admin-btn.danger{background:#fff0f0;color:#b42318}.admin-tabs{display:flex;gap:8px;margin:24px 0}.admin-tabs button{padding:10px 16px;border:1px solid #dce6ef;border-radius:9px;background:#fff;cursor:pointer}.admin-tabs button.active{background:#eaf6ff;border-color:#4BB2FF;color:#0877c9;font-weight:700}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.admin-form label{display:grid;gap:6px;font-size:.9rem;font-weight:650}.admin-form input,.admin-form textarea{width:100%;border:1px solid #d7e0e8;border-radius:9px;padding:11px;font:inherit;box-sizing:border-box}.admin-form textarea{min-height:100px;resize:vertical}.wide{grid-column:1/-1}.admin-list{display:grid;gap:10px;margin-top:20px}.admin-item{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px;border:1px solid #e6edf3;border-radius:12px}.admin-item small{display:block;color:#748292;margin-top:4px}.admin-actions{display:flex;gap:7px;flex-shrink:0}.status{padding:10px 13px;background:#f3f7fa;border-radius:9px;color:#536577;margin:14px 0}.hidden{display:none!important}@media(max-width:640px){.admin-form{grid-template-columns:1fr}.wide{grid-column:auto}.admin-head{align-items:flex-start;flex-direction:column}.admin-item{align-items:flex-start;flex-direction:column}.admin-actions{width:100%}}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../index.html"><img src="../assets/smbs-logo.webp" alt="SMBS"></a><nav class="main-nav"><a href="../index.html">홈페이지</a><a class="active" href="index.html">관리자</a></nav></header>
+<main class="admin-wrap">
+<section id="loginPanel" class="admin-card admin-login"><p class="eyebrow blue">SMBS MANAGEMENT</p><h1>관리자 로그인</h1><p>승인된 SMBS Google 계정으로 로그인할 수 있습니다.</p><button id="loginBtn" class="admin-btn">Google 계정으로 로그인</button><div id="loginMessage" class="status hidden"></div></section>
+<section id="appPanel" class="hidden">
+<div class="admin-head"><div><p class="eyebrow blue">SMBS ADMINISTRATION</p><h1>관리자 대시보드</h1><p id="signedInAs" class="subpage-lead"></p></div><button id="logoutBtn" class="admin-btn secondary">로그아웃</button></div>
+<div id="status" class="status">데이터를 불러오는 중입니다.</div>
+<div class="admin-tabs"><button data-tab="notices" class="active">공지사항 관리</button><button data-tab="playlist">선곡표 관리</button></div>
+<section id="noticesSection" class="admin-card">
+<h2>공지사항 등록·수정</h2><form id="noticeForm" class="admin-form"><input type="hidden" id="noticeId"><label>제목<input id="noticeTitle" required maxlength="100"></label><label>게시일<input id="noticeDate" type="date" required></label><label class="wide">내용<textarea id="noticeBody" required maxlength="5000"></textarea></label><div class="wide"><button class="admin-btn" type="submit">저장</button> <button class="admin-btn secondary" type="button" id="noticeReset">초기화</button></div></form><div id="noticeList" class="admin-list"></div>
+</section>
+<section id="playlistSection" class="admin-card hidden">
+<h2>선곡표 등록·수정</h2><form id="trackForm" class="admin-form"><input type="hidden" id="trackId"><label>방송일<input id="trackDate" type="date" required></label><label>순서<input id="trackOrder" type="number" min="1" max="30" value="1" required></label><label>작곡가<input id="trackComposer" required maxlength="100"></label><label>작품명<input id="trackTitle" required maxlength="160"></label><label>작품 번호·조성<input id="trackCatalog" maxlength="100"></label><label>연주자·연주단체<input id="trackPerformer" maxlength="160"></label><div class="wide"><button class="admin-btn" type="submit">저장</button> <button class="admin-btn secondary" type="button" id="trackReset">초기화</button></div></form><div id="trackList" class="admin-list"></div>
+</section>
+</section>
+</main>
+<footer class="site-footer"><img src="../assets/smbs-logo.webp" alt="SMBS"><div><strong>살레시오중학교 방송부 SMBS</strong><p>관리자 시스템</p></div><span class="copyright">© SMBS</span></footer>
+<script>
+const API="https://YOUR-WORKER.workers.dev";
+const $=id=>document.getElementById(id);
+let token=sessionStorage.getItem("smbs_admin_token")||"", email=sessionStorage.getItem("smbs_admin_email")||"", notices=[],tracks=[];
+function setStatus(message){$("status").textContent=message}
+function authHeaders(){return {"Authorization":"Bearer "+token,"Content-Type":"application/json"}}
+async function api(path,options={}){const r=await fetch(API+path,{...options,headers:{...authHeaders(),...(options.headers||{})}});const d=await r.json();if(r.status===401){logout();throw new Error("로그인 세션이 만료되었습니다. 다시 로그인해 주세요.")}if(!r.ok)throw new Error(d.error||"요청을 처리하지 못했습니다.");return d}
+function showApp(){ $("loginPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");$("signedInAs").textContent="로그인 계정: "+email;loadAll()}
+function logout(){token="";email="";sessionStorage.removeItem("smbs_admin_token");sessionStorage.removeItem("smbs_admin_email");$("appPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden")}
+function resetNotice(){$("noticeForm").reset();$("noticeId").value="";$("noticeDate").value=new Date().toISOString().slice(0,10)}
+function resetTrack(){$("trackForm").reset();$("trackId").value="";$("trackDate").value=new Date().toISOString().slice(0,10);$("trackOrder").value="1"}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadAll(){try{const [n,p]=await Promise.all([api("/api/notices"),api("/api/playlist")]);notices=n.items||[];tracks=p.items||[];render();setStatus("최종 동기화 완료 · "+new Date().toLocaleString("ko-KR"))}catch(e){setStatus(e.message)}}
+function render(){ $("noticeList").innerHTML=notices.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>'<div class="admin-item"><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.date)+'</small></div><div class="admin-actions"><button class="admin-btn secondary" data-edit-notice="'+esc(x.id)+'">수정</button><button class="admin-btn danger" data-del-notice="'+esc(x.id)+'">삭제</button></div></div>').join("")||"<p>등록된 공지사항이 없습니다.</p>";
+$("trackList").innerHTML=tracks.slice().sort((a,b)=>b.date.localeCompare(a.date)||a.order-b.order).map(x=>'<div class="admin-item"><div><strong>'+esc(x.composer)+' — '+esc(x.title)+'</strong><small>'+esc(x.date)+' · '+esc(x.performer||"연주자 미입력")+'</small></div><div class="admin-actions"><button class="admin-btn secondary" data-edit-track="'+esc(x.id)+'">수정</button><button class="admin-btn danger" data-del-track="'+esc(x.id)+'">삭제</button></div></div>').join("")||"<p>등록된 선곡이 없습니다.</p>"}
+$("noticeForm").addEventListener("submit",async e=>{e.preventDefault();const id=$("noticeId").value||crypto.randomUUID();const item={id,title:$("noticeTitle").value.trim(),date:$("noticeDate").value,body:$("noticeBody").value.trim()};const i=notices.findIndex(x=>x.id===id);if(i<0)notices.push(item);else notices[i]=item;await save("/api/notices",notices);resetNotice()});
+$("trackForm").addEventListener("submit",async e=>{e.preventDefault();const id=$("trackId").value||crypto.randomUUID();const item={id,date:$("trackDate").value,order:Number($("trackOrder").value),composer:$("trackComposer").value.trim(),title:$("trackTitle").value.trim(),catalog:$("trackCatalog").value.trim(),performer:$("trackPerformer").value.trim()};const i=tracks.findIndex(x=>x.id===id);if(i<0)tracks.push(item);else tracks[i]=item;await save("/api/playlist",tracks);resetTrack()});
+async function save(path,items){try{setStatus("GitHub에 저장하는 중입니다.");await api(path,{method:"PUT",body:JSON.stringify({items})});await loadAll();setStatus("저장되었습니다. 홈페이지에 반영됩니다.")}catch(e){setStatus(e.message)}}
+$("noticeReset").onclick=resetNotice;$("trackReset").onclick=resetTrack;$("logoutBtn").onclick=logout;
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));$("noticesSection").classList.toggle("hidden",b.dataset.tab!=="notices");$("playlistSection").classList.toggle("hidden",b.dataset.tab!=="playlist")});
+document.addEventListener("click",e=>{const n=e.target.dataset.editNotice||e.target.dataset.editNotice; if(e.target.dataset.editNotice){const x=notices.find(v=>v.id===e.target.dataset.editNotice);if(x){$("noticeId").value=x.id;$("noticeTitle").value=x.title;$("noticeDate").value=x.date;$("noticeBody").value=x.body||"";window.scrollTo({top:0,behavior:"smooth"})}}if(e.target.dataset.delNotice){if(confirm("이 공지를 삭제할까요?"))save("/api/notices",notices.filter(x=>x.id!==e.target.dataset.delNotice))}if(e.target.dataset.editTrack){const x=tracks.find(v=>v.id===e.target.dataset.editTrack);if(x){$("trackId").value=x.id;$("trackDate").value=x.date;$("trackOrder").value=x.order;$("trackComposer").value=x.composer;$("trackTitle").value=x.title;$("trackCatalog").value=x.catalog||"";$("trackPerformer").value=x.performer||"";document.querySelector('[data-tab=playlist]').click();window.scrollTo({top:0,behavior:"smooth"})}}if(e.target.dataset.delTrack){if(confirm("이 선곡을 삭제할까요?"))save("/api/playlist",tracks.filter(x=>x.id!==e.target.dataset.delTrack))}});
+$("loginBtn").onclick=()=>location.href=API+"/auth/login";
+const hash=new URLSearchParams(location.hash.slice(1));if(hash.get("token")){token=hash.get("token");email=hash.get("email")||"";sessionStorage.setItem("smbs_admin_token",token);sessionStorage.setItem("smbs_admin_email",email);history.replaceState(null,"",location.pathname+location.search)}
+if(new URLSearchParams(location.search).get("login")==="denied"){$("loginMessage").textContent="허용되지 않은 Google 계정입니다."; $("loginMessage").classList.remove("hidden")}
+if(token)showApp();else resetNotice();resetTrack();
+</script>
+</body></html>
