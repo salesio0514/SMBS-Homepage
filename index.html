@@ -1,90 +1,197 @@
+
 <!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#4BB2FF">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="살레시오중학교 방송부 SMBS 공식 홈페이지">
   <title>SMBS | 살레시오중학교 방송부</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="SMBS 홈">
     <img src="assets/smbs-logo.webp" alt="살레시오중학교 방송부 SMBS">
   </a>
+
   <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+
   <nav class="main-nav">
     <a class="active" href="index.html">홈</a>
-    <div class="nav-dropdown">
-      <a href="program/index.html">프로그램</a>
-      <div class="dropdown-menu">
-        <a href="program/index.html">출발, Classic과 함께</a>
-        <span class="disabled">아침 명상의 시간 · 준비 중</span>
-      </div>
-    </div>
-    <a href="about.html" class="coming-link">SMBS 소개</a>
+    <a href="program/index.html">프로그램</a>
+    <a href="about.html">SMBS 소개</a>
   </nav>
 </header>
 
 <main>
+  <!-- 메인 비전 -->
   <section class="home-hero">
     <div class="home-hero-copy">
-      <p class="eyebrow blue">OUR VISION · SMBS</p>
+      <p class="eyebrow blue">OUR VISION <span>·</span> SMBS</p>
+
       <h1 class="vision-title">
-        <span class="vision-line-one"><span class="vision-creative">창의</span>와 <span class="vision-innovation">혁신</span>으로 도약하는</span>
-        <span class="vision-line-two"><span class="vision-new">새로운</span> <span class="vision-smbs">SMBS</span></span>
+        <span class="vision-line-one">
+          <span class="vision-creative">창의</span>와
+          <span class="vision-innovation">혁신</span>으로 도약하는
+        </span>
+        <span class="vision-line-two">
+          <span class="vision-new">새로운</span>
+          <span class="vision-smbs">SMBS</span>
+        </span>
       </h1>
-      <p class="hero-description">창의와 혁신으로 학교의 하루를 연결합니다.<br>살레시오중학교 방송부 SMBS입니다.</p>
-      <a class="primary-button" href="about.html">SMBS 소개 <span>↗</span></a>
+
+      <p class="hero-description">
+        창의와 혁신으로 학교의 하루를 연결합니다.<br>
+        살레시오중학교 방송부 SMBS입니다.
+      </p>
+
+      <a class="primary-button" href="about.html">
+        SMBS 소개 <span>↗</span>
+      </a>
     </div>
-    <div class="home-hero-art" aria-label="SMBS 방송을 상징하는 그래픽">
-      <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+
+    <div class="home-hero-art" aria-label="SMBS 방송 스튜디오 그래픽">
+      <div class="hero-orbit orbit-a"></div>
+      <div class="hero-orbit orbit-b"></div>
+
       <div class="hero-studio-card">
-        <span class="studio-live"><i></i> ON AIR</span>
-        <div class="studio-mic"><span></span><b></b><i></i></div>
-        <div class="studio-wave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
-        <p>SALESIO MIDDLE SCHOOL<br><strong>BROADCASTING SYSTEM</strong></p>
+        <span class="studio-live"><i></i> SMBS BROADCAST</span>
+        <div class="studio-mic">
+          <span></span><b></b><i></i>
+        </div>
+        <div class="studio-wave">
+          <b></b><b></b><b></b><b></b><b></b>
+          <b></b><b></b><b></b><b></b><b></b><b></b>
+        </div>
+        <p>SALESIO MIDDLE SCHOOL<br>
+          <strong>BROADCASTING SYSTEM</strong>
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="home-panels">
-    <article class="home-panel onair-panel">
-      <div class="panel-heading"><h2>On Air</h2><span class="live-label"><i></i> PROGRAM</span></div>
-      <a class="onair-content" href="program/index.html">
-        <div class="onair-art"><span>♫</span></div>
-        <div><p class="panel-kicker">SMBS RADIO PROGRAM</p><h3>출발, Classic과 함께</h3><p class="panel-description">클래식 음악으로 여는 새로운 아침</p><strong class="broadcast-time">평일 07:50 – 08:10</strong></div>
-      </a>
-      <div class="next-broadcast"><span>다음 방송</span><strong>독서 BGM</strong><time>08:20:10 – 08:29:50</time></div>
-    </article>
+  <!-- 대표 방송 -->
+  <section class="home-content">
+    <div class="section-label">
+      <span>SMBS PROGRAM</span>
+      <p>학교의 하루를 여는 방송</p>
+    </div>
 
+    <a class="featured-program" href="program/index.html">
+      <div class="featured-program-copy">
+        <p class="featured-kicker"><i></i> FEATURED PROGRAM</p>
+        <h2>출발, Classic과 함께</h2>
+        <p class="featured-description">클래식 음악으로 여는 새로운 아침</p>
+        <span class="featured-time">평일 07:50 – 08:10</span>
+      </div>
+
+      <div class="featured-program-art" aria-hidden="true">
+        <span class="music-symbol">♫</span>
+        <span class="music-caption">START YOUR DAY<br>WITH CLASSIC</span>
+        <span class="featured-arrow">↗</span>
+      </div>
+    </a>
+
+    <div class="next-broadcast">
+      <span class="next-label">NEXT BROADCAST</span>
+      <strong>독서 BGM</strong>
+      <time>08:20:10 – 08:29:50</time>
+    </div>
+  </section>
+
+  <!-- 선곡표 및 공지사항 -->
+  <section class="home-panels">
     <article class="home-panel playlist-panel">
-      <div class="panel-heading"><h2>오늘의 선곡표</h2><a href="program/playlist.html">더보기　›</a></div>
+      <div class="panel-heading">
+        <div>
+          <p class="panel-kicker">MUSIC SELECTION</p>
+          <h2>오늘의 선곡표</h2>
+        </div>
+        <a href="program/playlist.html">전체 보기 ↗</a>
+      </div>
+
       <ol class="playlist-preview">
-        <li><span class="track-number">01</span><div><strong>비발디</strong><small>사계 중 봄</small></div><em>RV 269</em></li>
-        <li><span class="track-number">02</span><div><strong>모차르트</strong><small>아이네 클라이네 나흐트무지크</small></div><em>K. 525</em></li>
-        <li><span class="track-number">03</span><div><strong>드뷔시</strong><small>달빛</small></div><em>L. 75</em></li>
+        <li>
+          <span class="track-number">01</span>
+          <div><strong>비발디</strong><small>사계 중 봄</small></div>
+          <em>RV 269</em>
+        </li>
+        <li>
+          <span class="track-number">02</span>
+          <div><strong>모차르트</strong><small>아이네 클라이네 나흐트무지크</small></div>
+          <em>K. 525</em>
+        </li>
+        <li>
+          <span class="track-number">03</span>
+          <div><strong>드뷔시</strong><small>달빛</small></div>
+          <em>L. 75</em>
+        </li>
       </ol>
-      <p class="panel-footnote">※ 선곡 예시이며 실제 방송 선곡과 다를 수 있습니다.</p>
+
+      <p class="panel-footnote">
+        ※ 선곡 예시이며 실제 방송 선곡과 다를 수 있습니다.
+      </p>
     </article>
 
     <article class="home-panel notice-panel">
-      <div class="panel-heading"><h2>공지사항</h2><a href="program/notices.html">더보기　›</a></div>
+      <div class="panel-heading">
+        <div>
+          <p class="panel-kicker">NOTICE</p>
+          <h2>공지사항</h2>
+        </div>
+        <a href="program/notices.html">전체 보기 ↗</a>
+      </div>
+
       <ul class="notice-preview">
-        <li><a href="program/notices.html"><i></i><span>2027학년도 1학기 방송 안내</span><time>03.01</time></a></li>
-        <li><a href="program/notices.html"><i></i><span>신청곡 접수 안내</span><time>02.25</time></a></li>
-        <li><a href="program/notices.html"><i></i><span>SMBS 방송부 모집 안내</span><time>02.20</time></a></li>
+        <li>
+          <a href="program/notices.html">
+            <span>2027학년도 1학기 방송 안내</span>
+            <time>03.01</time>
+          </a>
+        </li>
+        <li>
+          <a href="program/notices.html">
+            <span>신청곡 접수 안내</span>
+            <time>02.25</time>
+          </a>
+        </li>
+        <li>
+          <a href="program/notices.html">
+            <span>SMBS 방송부 모집 안내</span>
+            <time>02.20</time>
+          </a>
+        </li>
       </ul>
-      <a class="community-link" href="program/community.html">사연과 신청곡 보내기 <span>↗</span></a>
+
+      <a class="community-link" href="program/community.html">
+        사연과 신청곡 보내기 <span>↗</span>
+      </a>
     </article>
   </section>
+
+  <!-- 비전 마무리 -->
+  <section class="home-vision-footer">
+    <p>OUR VISION · SMBS</p>
+    <h2>
+      창의와 혁신으로 도약하는<br>
+      <strong>새로운 SMBS</strong>
+    </h2>
+    <a href="about.html">SMBS 소개 보기 ↗</a>
+  </section>
 </main>
+
 <footer class="site-footer">
   <img src="assets/smbs-logo.webp" alt="SMBS">
-  <div><strong>살레시오중학교 방송부 SMBS</strong><p>Salesio Middle School Broadcasting System</p><small>본 홈페이지는 살레시오중학교 방송부의 공식 안내를 위한 사이트입니다.</small></div>
+  <div>
+    <strong>살레시오중학교 방송부 SMBS</strong>
+    <p>Salesio Middle School Broadcasting System</p>
+    <small>본 홈페이지는 살레시오중학교 방송부의 공식 안내를 위한 사이트입니다.</small>
+  </div>
   <span class="copyright">© SMBS</span>
 </footer>
+
 <script src="assets/site.js"></script>
 </body>
 </html>
