@@ -26,7 +26,7 @@
 </main>
 <footer class="site-footer"><img src="../assets/smbs-logo.webp" alt="SMBS"><div><strong>살레시오중학교 방송부 SMBS</strong><p>관리자 시스템</p></div><span class="copyright">© SMBS</span></footer>
 <script>
-const API="https://YOUR-WORKER.workers.dev"; // Cloudflare Worker 배포 후 실제 주소로 교체
+const API="https://smbs-admin-api.athur514.workers.dev";
 const $=id=>document.getElementById(id);
 let token=sessionStorage.getItem("smbs_admin_token")||"", email=sessionStorage.getItem("smbs_admin_email")||"", notices=[],tracks=[];
 function setStatus(message){$("status").textContent=message}
