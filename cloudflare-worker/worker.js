@@ -20,6 +20,11 @@ async function sign(value, secret) {
 async function verify(value, signature, secret) {
   return (await sign(value, secret)) === signature;
 }
+function cookieValue(request, name) {
+  const raw = request.headers.get("Cookie") || "";
+  const part = raw.split(";").map(x=>x.trim()).find(x=>x.startsWith(name+"="));
+  return part ? decodeURIComponent(part.slice(name.length+1)) : "";
+}
 function json(data, status=200) {
   return new Response(JSON.stringify(data), {status, headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
 }
@@ -86,12 +91,16 @@ async function handle(request, env) {
       client_id:env.GOOGLE_CLIENT_ID,redirect_uri:env.GOOGLE_REDIRECT_URI,response_type:"code",
       scope:"openid email profile",state:state+"."+stateSig,prompt:"select_account"
     });
-    return Response.redirect(redirect,302);
+    return new Response(null,{status:302,headers:{
+      "Location":redirect,
+      "Set-Cookie":"smbs_oauth_state="+encodeURIComponent(state)+"; HttpOnly; Secure; SameSite=Lax; Path=/auth/callback; Max-Age=600"
+    }});
   }
   if (url.pathname === "/auth/callback") {
     const state = url.searchParams.get("state") || "";
     const [stateValue,stateSig] = state.split(".");
-    if (!stateValue || !stateSig || !(await verify(stateValue,stateSig,env.SESSION_SECRET))) return new Response("인증 요청이 유효하지 않습니다.",{status:400});
+    const cookieState = cookieValue(request,"smbs_oauth_state");
+    if (!stateValue || !stateSig || stateValue !== cookieState || !(await verify(stateValue,stateSig,env.SESSION_SECRET))) return new Response("인증 요청이 유효하지 않습니다.",{status:400,headers:{"Set-Cookie":"smbs_oauth_state=; HttpOnly; Secure; SameSite=Lax; Path=/auth/callback; Max-Age=0"}});
     const code = url.searchParams.get("code");
     if (!code) return Response.redirect(ADMIN_URL+"?login=cancelled",302);
     const tokenResponse = await fetch("https://oauth2.googleapis.com/token",{
@@ -109,6 +118,8 @@ async function handle(request, env) {
     return Response.redirect(ADMIN_URL+"#token="+encodeURIComponent(session)+"&email="+encodeURIComponent(email),302);
   }
   if (url.pathname.startsWith("/api/")) {
+    const origin = request.headers.get("Origin");
+    if (origin && origin !== SITE_ORIGIN) return cors(json({error:"허용되지 않은 출처입니다."},403));
     const email = await getUser(request,env);
     if (!email) return cors(json({error:"로그인이 필요하거나 세션이 만료되었습니다."},401));
     const path = url.pathname === "/api/notices" ? "data/notices.json" :
