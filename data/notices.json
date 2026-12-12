@@ -1,12 +1,4 @@
 {
-  "updatedAt": "2026-12-12T04:25:18.135Z",
-  "items": [
-    {
-      "id": "f3d585dc-0da6-4681-8688-2ca19f9ea9c2",
-      "title": "공지사항 Test",
-      "date": "2026-12-12",
-      "body": "홈페이지<span> </span><span><i>구축</i> <u>작업</u> <strike>중입니다</strike>.</span><div><span>감사합니다.&nbsp;</span></div>",
-      "publishAt": "2026-12-12T04:30:00.000Z"
-    }
-  ]
+  "updatedAt": "2026-12-12T04:38:54.297Z",
+  "items": []
 }
