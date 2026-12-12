@@ -653,3 +653,13 @@
 
 .rich-public-content span[style*="color"],.rich-public-content font[color],.rich-content span[style*="color"]{color:inherit}
 .rich-public-content span[style*="color"]{color:unset}
+
+/* 게시글 목록 및 상세 화면 */
+.post-title{display:inline-block;color:#263e53;font-size:18px;font-weight:700;line-height:1.55;text-decoration:none;transition:color .18s ease}
+.post-title:hover{color:#168ed8}
+.post-detail-date{margin:0 0 8px;color:#8393a1;font-size:13px}
+.post-detail-title{margin:0;color:var(--navy);font-size:clamp(28px,4vw,40px);line-height:1.4;overflow-wrap:anywhere}
+.post-detail-body{min-height:130px;padding:8px 0 38px;color:#43586b;font-size:16px}
+.post-back-link{display:inline-block;margin-top:15px;padding:11px 17px;border:1px solid #dce8f0;border-radius:5px;color:#168ed8;font-size:13px;font-weight:700}
+.post-back-link:hover{border-color:#4BB2FF;background:#f5fbff}
+@media(max-width:600px){.post-title{font-size:16px}.post-detail-body{font-size:15px}}
