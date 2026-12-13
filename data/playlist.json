@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T12:03:47.768Z",
+  "updatedAt": "2026-12-13T12:28:55.163Z",
   "items": [
     {
       "id": "bfced834-c6e1-4fd8-9788-258105803741",
@@ -8,6 +8,14 @@
       "title": "TEST",
       "body": "구축 작업중&nbsp;<div><span style=\"color:rgb(255, 0, 0)\">TEST</span></div>",
       "publishAt": ""
+    },
+    {
+      "id": "867c7724-eacd-4ac9-9770-f94975684462",
+      "date": "2026-12-13",
+      "order": 1,
+      "title": "2026년 00월 00일(월) 선곡내용",
+      "body": "<span style=\"color:rgb(255, 0, 0)\">TEST </span><span style=\"color:rgb(255, 0, 0)\">현재 홈페이지 구축 작업중입니다.</span><span style=\"color:rgb(255, 0, 0)\">&nbsp;</span><div><span style=\"color:rgb(0, 0, 0)\"><br></span></div><div><span style=\"color:rgb(0, 0, 0)\">*오늘의 한 마디</span><div><span style=\"color:rgb(0, 0, 0)\">\"꿈꿀 수 있다면 실현도 가능하다.\" - 월트 디즈니</span></div></div><div><span style=\"color:rgb(0, 0, 0)\"><br></span></div><div><span style=\"color:rgb(0, 0, 0)\">1. Wolfgang Amadeus Mozart <span>볼프강 아마데우스 모차르트</span> (1756-1791)</span></div><div><span style=\"color:rgb(0, 0, 0)\">Eine kleine Nachtmusik&nbsp;1st mov Allegro, K.525<span> 아이네 클라이네 나흐트무지크 1악장 알레그</span>로</span></div><div><span style=\"color:rgb(0, 0, 0)\">- 앙상블 디토</span><span style=\"color:rgb(0, 0, 0)\"> </span><span style=\"color:rgb(0, 0, 0)\">(Ensemble DITTO)<span> / 스테판 피 재키브, 다니엘 정(바이올린), 리처드 용재 오닐(비올라), 마이클 니콜라스(첼로)</span></span></div>",
+      "publishAt": "2026-12-13T12:30:00.000Z"
     }
   ]
 }
