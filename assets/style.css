@@ -660,3 +660,23 @@
 .post-back-link{display:inline-block;margin-top:15px;padding:11px 17px;border:1px solid #dce8f0;border-radius:5px;color:#168ed8;font-size:13px;font-weight:700}
 .post-back-link:hover{border-color:#4BB2FF;background:#f5fbff}
 @media(max-width:600px){.post-title{font-size:16px}.post-detail-body{font-size:15px}}
+
+
+/* Weekly lineup: compact section, separate from the large navigation cards */
+.lineup-heading{max-width:1120px;margin:0 auto;padding:28px 30px 8px}
+.lineup-heading .eyebrow{margin-bottom:10px}
+.lineup-heading h2{font-size:27px;color:var(--navy);margin:0 0 8px}
+.lineup-heading .subpage-lead{font-size:14px;line-height:1.7;margin:0;max-width:760px}
+.program-links.lineup-cards{grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 30px 42px;gap:14px}
+.program-links.lineup-cards a{min-height:112px;padding:16px 18px}
+.program-links.lineup-cards strong{font-size:16px;margin-top:12px}
+.program-links.lineup-cards small{font-size:9px}
+.program-links.lineup-cards a>span{font-size:10px}
+.program-links.lineup-cards b{right:15px;bottom:12px;font-size:17px}
+@media(max-width:760px){
+ .lineup-heading{padding:24px 22px 6px}
+ .lineup-heading h2{font-size:23px}
+ .program-links.lineup-cards{grid-template-columns:1fr;padding:12px 22px 32px;gap:9px}
+ .program-links.lineup-cards a{min-height:90px;padding:14px 16px}
+ .program-links.lineup-cards strong{margin-top:8px}
+}
