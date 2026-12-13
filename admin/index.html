@@ -23,6 +23,7 @@
 </section>
 <section id="playlistSection" class="admin-card hidden">
 <h2>선곡표 등록·수정</h2><form id="trackForm" class="admin-form"><input type="hidden" id="trackId"><label>순서<input id="trackOrder" type="number" min="1" max="30" value="1" required></label><label class="wide">제목<input id="trackTitle" required maxlength="160"></label><label class="wide">내용<div class="rich-editor"><div class="rich-toolbar" data-toolbar="trackBody"><button type="button" data-cmd="bold"><b>B</b></button><button type="button" data-cmd="italic"><i>I</i></button><button type="button" data-cmd="underline"><u>U</u></button><button type="button" data-cmd="strikeThrough"><s>S</s></button><button type="button" data-cmd="insertUnorderedList">목록</button><button type="button" data-cmd="justifyLeft">왼쪽</button><button type="button" data-cmd="justifyCenter">가운데</button><button type="button" data-cmd="justifyRight">오른쪽</button><input type="color" data-color title="글자색"><button type="button" data-insert="table">표</button><button type="button" data-insert="hr">구분선</button></div><div id="trackBody" class="rich-content" contenteditable="true" data-placeholder="작곡가, 작품명, 연주자, 방송 안내 등을 자유롭게 입력하세요."></div></div></label><label class="wide">게시 예약 일시 <span class="schedule-note">(비워 두면 즉시 게시)</span><input id="trackPublishAt" type="datetime-local"></label><div class="wide"><button class="admin-btn" type="submit">저장</button> <button class="admin-btn secondary" type="button" id="trackReset">초기화</button></div></form><div id="trackList" class="admin-list"></div>
+</section>
 <section id="communitySection" class="admin-card hidden">
 <h2>커뮤니티 게시글 관리</h2><p class="schedule-note">게시글은 등록 즉시 공개됩니다. 운영 기준 위반 게시글은 숨김 또는 삭제 처리할 수 있습니다. IP는 일부만 표시되며 원본 IP는 저장하지 않습니다.</p>
 <div id="communityList" class="admin-list"><p>게시글을 불러오는 중입니다.</p></div>
@@ -32,7 +33,6 @@
 <label id="restrictDaysWrap">기간(일)<input id="restrictDays" type="number" min="1" max="365" value="7"></label>
 <div class="wide"><button class="admin-btn secondary" id="refreshCommunity" type="button">새로고침</button></div>
 </div><div id="restrictionList" class="admin-list"></div>
-</section>
 </section>
 </section>
 </main>
@@ -72,6 +72,8 @@ async function save(path,items){try{setStatus("GitHub에 저장하는 중입니�
 $("noticeReset").onclick=resetNotice;$("trackReset").onclick=resetTrack;$("logoutBtn").onclick=logout;
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));$("noticesSection").classList.toggle("hidden",b.dataset.tab!=="notices");$("playlistSection").classList.toggle("hidden",b.dataset.tab!=="playlist");$("communitySection").classList.toggle("hidden",b.dataset.tab!=="community");if(b.dataset.tab==="community")loadCommunity()});
 $("refreshCommunity").onclick=loadCommunity;
+let communityRefreshBusy=false;
+setInterval(()=>{if(!token||$("appPanel").classList.contains("hidden")||$("communitySection").classList.contains("hidden")||communityRefreshBusy||document.hidden)return;communityRefreshBusy=true;loadCommunity().finally(()=>{communityRefreshBusy=false})},10000);
 $("restrictType").onchange=()=>$("restrictDaysWrap").classList.toggle("hidden",$("restrictType").value==="permanent");
 document.addEventListener("click",async e=>{
  const action=e.target.closest("[data-community-action]");if(action){const id=action.dataset.communityId,kind=action.dataset.communityAction,reason=prompt("조치 사유를 입력하세요.")||"";if(!reason.trim())return;if(kind==="delete"&&!confirm("이 게시글을 삭제 처리할까요?"))return;try{await api("/api/community/moderate",{method:"POST",body:JSON.stringify({id,action:kind,reason})});await loadCommunity()}catch(err){setStatus(err.message)}}
